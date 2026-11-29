@@ -1,0 +1,9 @@
+node_modules/
+PASO_A_PASO.md
+npm-debug.log*
+.DS_Store
+api/datos/*.db
+api/datos/*.db-shm
+api/datos/*.db-wal
+front/.next/
+front/out/

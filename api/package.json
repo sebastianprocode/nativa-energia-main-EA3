@@ -1,0 +1,19 @@
+{
+  "name": "nativa-energia-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST de Nativa Energia con Express y SQLite integrado en Node.js",
+  "main": "src/servidor.js",
+  "scripts": {
+    "crear-bd": "node --experimental-sqlite src/scripts/crear-bd.js",
+    "start": "node --experimental-sqlite src/servidor.js",
+    "dev": "node --watch --experimental-sqlite src/servidor.js",
+    "test": "node --experimental-sqlite --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}

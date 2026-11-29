@@ -1,0 +1,67 @@
+@baseUrl = http://localhost:3001
+
+### Listar productos
+GET {{baseUrl}}/api/productos
+
+### Filtrar por categoría
+GET {{baseUrl}}/api/productos?categoria=solar
+
+### Consultar un producto
+GET {{baseUrl}}/api/productos/1
+
+### Crear producto
+# @name crearProducto
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Lámpara de prueba",
+  "categoria": "iluminacion",
+  "precio": 24900,
+  "wattsAntes": 50,
+  "wattsDespues": 8,
+  "horasDia": 6
+}
+
+@productoId = {{crearProducto.response.body.$.producto.id}}
+
+### Actualizar producto recién creado
+PUT {{baseUrl}}/api/productos/{{productoId}}
+Content-Type: application/json
+
+{
+  "nombre": "Lámpara de prueba actualizada",
+  "categoria": "iluminacion",
+  "precio": 26900,
+  "wattsAntes": 50,
+  "wattsDespues": 7,
+  "horasDia": 6
+}
+
+### Error de validación esperado: 400
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "categoria": "inventada",
+  "precio": -1
+}
+
+### Eliminar producto de prueba (usar un id existente)
+DELETE {{baseUrl}}/api/productos/{{productoId}}
+
+### Crear pedido
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+  "nombreCliente": "Juan Sebastián Molina",
+  "items": [
+    { "productoId": 1, "cantidad": 2 },
+    { "productoId": 4, "cantidad": 1 }
+  ]
+}
+
+### Listar pedidos
+GET {{baseUrl}}/api/pedidos
